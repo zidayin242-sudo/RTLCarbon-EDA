@@ -1,0 +1,57 @@
+{
+  "name": "rtl-opt-workflow",
+  "description": "Budgeted RTL optimization through the official LangGraph runner, with equivalence and dual-metric PPA gates.",
+  "entry": "rtl_opt_workflow.py",
+  "args": {
+    "type": "object",
+    "properties": {
+      "max_rounds": {
+        "type": "integer",
+        "description": "Maximum closed-loop optimization rounds per case (default: 4).",
+        "minimum": 1
+      },
+      "cases": {
+        "type": "array",
+        "description": "Optional list of cases `{name, baseline, top}`; defaults to all 8 public benchmark cases.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "baseline": {
+              "type": "string"
+            },
+            "top": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "baseline"
+          ]
+        }
+      },
+      "token_budget": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Per-case counted token allowance (default: 12000)."
+      },
+      "batch_token_budget": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Total counted token allowance (default: 64000)."
+      },
+      "max_output_tokens": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Maximum response tokens, hard-capped at 4096 (default: 3072)."
+      },
+      "case_timeout": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Seconds before scheduling further model calls (default: 120)."
+      }
+    }
+  }
+}

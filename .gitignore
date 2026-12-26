@@ -1,0 +1,19 @@
+# Local machine configs & secrets (never package)
+tools.env
+.env
+.tools/
+
+# Release archive output
+dist/
+
+# Project Python environment
+.venv/
+
+# Intermediate & build artifacts
+work/
+__pycache__/
+*.pyc
+*.vvp
+*.vcd
+*.out
+*.log

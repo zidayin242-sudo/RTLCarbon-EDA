@@ -1,0 +1,286 @@
+{
+  "date": "2026-11-18",
+  "destination": "official api.deepseek.com",
+  "model": "deepseek-flash",
+  "authorized_budget": 16000,
+  "max_output_tokens": 2048,
+  "thinking": false,
+  "max_rounds_per_case": 3,
+  "actual_requests": 5,
+  "usage_source": "provider",
+  "prompt_tokens": 8115,
+  "completion_tokens": 2443,
+  "total_tokens": 10558,
+  "reserved_unknown_tokens": 0,
+  "observed_execution_sec": 38.892,
+  "historical_same_case_tokens": 86947,
+  "historical_same_case_sec": 616.036,
+  "token_reduction_pct": 87.86,
+  "execution_time_reduction_pct": 93.69,
+  "comparison_limitations": [
+    "Two selected cases only; single stochastic run per strategy, no repeated controlled benchmark.",
+    "Old runs used more rounds and could enable long reasoning; cost and quality must be considered together.",
+    "Adder first response reconstructed offline for continuation, never resent; all five paid requests counted once.",
+    "Unused batch allowance redistributed to adder, at most 12000 including its already paid requests; original aggregate cap 16000 unchanged.",
+    "Elapsed measurement sums both execution phases including repeated EDA setup; excludes development pause between phases.",
+    "Original out results and existing high-quality adder RTL were preserved."
+  ],
+  "cases": [
+    {
+      "case": "case5_accu",
+      "historical": {
+        "total_tokens": 9657,
+        "total_runtime_sec": 33.9,
+        "optimized_official_area": 74.48,
+        "optimized_official_ltp": 51
+      },
+      "current": {
+        "total_tokens": 1913,
+        "llm_calls": 2,
+        "total_rounds": 3,
+        "prompt_tokens": 1713,
+        "completion_tokens": 200,
+        "optimized_official_area": 73.682,
+        "optimized_official_ltp": 47,
+        "baseline_official_area": 76.342,
+        "baseline_official_ltp": 51,
+        "baseline_asic_area": 145.502,
+        "optimized_asic_area": 142.842,
+        "baseline_asic_ltp": 10,
+        "optimized_asic_ltp": 10,
+        "accepted_improvement": true,
+        "unknown_usage_requests": 0
+      },
+      "observed_execution_sec": 11.52,
+      "token_reduction_pct": 80.19,
+      "requests": [
+        {
+          "ordinal": 1,
+          "prompt_tokens": 841,
+          "completion_tokens": 100,
+          "reasoning_tokens": 0,
+          "cached_prompt_tokens": 0,
+          "finish_reason": "stop",
+          "usage_source": "provider",
+          "llm_sec": 2.535,
+          "status": "completed"
+        },
+        {
+          "ordinal": 2,
+          "prompt_tokens": 872,
+          "completion_tokens": 100,
+          "reasoning_tokens": 0,
+          "cached_prompt_tokens": 128,
+          "finish_reason": "stop",
+          "usage_source": "provider",
+          "llm_sec": 2.085,
+          "status": "completed"
+        }
+      ],
+      "rounds": [
+        {
+          "round": 1,
+          "strategy": "local_yosys_opt_share",
+          "equiv": "PASS",
+          "suites": [
+            "preset_file",
+            "smart_auto"
+          ],
+          "formal_status": "INCONCLUSIVE",
+          "off_area": 73.682,
+          "off_ltp": 47,
+          "asic_area": 142.842,
+          "asic_ltp": 10,
+          "score": 3.926,
+          "meets_constraints": true,
+          "accepted": true,
+          "reason": "PASS & IMPROVED (Area -3.5%, LTP -7.8%, Score=3.93)",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "llm_sec": 0.0,
+          "eda_sec": 2.589,
+          "source": "local"
+        },
+        {
+          "round": 2,
+          "strategy": "share_count_inc_mux",
+          "equiv": "PASS",
+          "suites": [
+            "preset_file",
+            "smart_auto"
+          ],
+          "formal_status": "INCONCLUSIVE",
+          "off_area": 73.682,
+          "off_ltp": 53,
+          "asic_area": 142.842,
+          "asic_ltp": 10,
+          "score": -100.0,
+          "meets_constraints": false,
+          "accepted": false,
+          "reason": "Official LTP worsened (53 > baseline 51)",
+          "prompt_tokens": 841,
+          "completion_tokens": 100,
+          "llm_sec": 2.535,
+          "eda_sec": 2.557,
+          "source": "model",
+          "usage_source": "provider"
+        },
+        {
+          "round": 3,
+          "strategy": "share_count_inc_mux",
+          "cached_from_round": 2,
+          "equiv": "CACHED",
+          "error_log": "",
+          "off_area": 73.682,
+          "off_ltp": 53,
+          "asic_area": 142.842,
+          "asic_ltp": 10,
+          "score": -100.0,
+          "accepted": false,
+          "reason": "Identical normalized RTL to round 2 (cache hit)",
+          "prompt_tokens": 872,
+          "completion_tokens": 100,
+          "llm_sec": 2.085,
+          "eda_sec": 0.0,
+          "source": "model",
+          "usage_source": "provider"
+        }
+      ],
+      "optimized_sha256": "9ae5b3aa0714b4d55ad609370752fff5bdb2a70ab30dc1b755cd7830be654756"
+    },
+    {
+      "case": "case7_adder64",
+      "historical": {
+        "total_tokens": 77290,
+        "total_runtime_sec": 582.136,
+        "optimized_official_area": 388.36,
+        "optimized_official_ltp": 23
+      },
+      "current": {
+        "total_tokens": 8645,
+        "llm_calls": 3,
+        "total_rounds": 3,
+        "prompt_tokens": 6402,
+        "completion_tokens": 2243,
+        "optimized_official_area": 485.716,
+        "optimized_official_ltp": 68,
+        "baseline_official_area": 485.716,
+        "baseline_official_ltp": 68,
+        "baseline_asic_area": 2400.916,
+        "optimized_asic_area": 2400.916,
+        "baseline_asic_ltp": 18,
+        "optimized_asic_ltp": 18,
+        "accepted_improvement": false,
+        "unknown_usage_requests": 0
+      },
+      "observed_execution_sec": 27.372,
+      "token_reduction_pct": 88.81,
+      "requests": [
+        {
+          "ordinal": 1,
+          "prompt_tokens": 1952,
+          "completion_tokens": 906,
+          "reasoning_tokens": 0,
+          "cached_prompt_tokens": 0,
+          "finish_reason": "stop",
+          "usage_source": "provider",
+          "llm_sec": 4.154,
+          "status": "completed"
+        },
+        {
+          "ordinal": 2,
+          "prompt_tokens": 2429,
+          "completion_tokens": 699,
+          "reasoning_tokens": 0,
+          "cached_prompt_tokens": 0,
+          "finish_reason": "stop",
+          "usage_source": "provider",
+          "llm_sec": 8.518,
+          "status": "completed"
+        },
+        {
+          "ordinal": 3,
+          "prompt_tokens": 2021,
+          "completion_tokens": 638,
+          "reasoning_tokens": 0,
+          "cached_prompt_tokens": 128,
+          "finish_reason": "stop",
+          "usage_source": "provider",
+          "llm_sec": 3.604,
+          "status": "completed"
+        }
+      ],
+      "rounds": [
+        {
+          "round": 1,
+          "strategy": "remove_unread_ffs",
+          "equiv": "FAIL",
+          "fail_stage": "waveform_preset",
+          "off_area": null,
+          "off_ltp": null,
+          "asic_area": null,
+          "asic_ltp": null,
+          "score": -999.0,
+          "accepted": false,
+          "reason": "[Waveform Mismatch on Preset TB `stim_adder64.v`]",
+          "error_log": "[Waveform Mismatch on Preset TB `stim_adder64.v`]\nPort `result`[64:0] mismatch at t=45: gold=65'b10001110001111010100001111001000010000110110001111111100011010110 vs opt=65'b00111100101101101101010001110100010000110110001111111100011010110 | inputs={ clk=b1, rst_n=b1, i_en=b0, adda=b110001001110110001110100011100101101101101111111111001000000000, addb=b101111101110010010000011101111101110011001010100101100001111110 }",
+          "prompt_tokens": 1952,
+          "completion_tokens": 906,
+          "llm_sec": 4.154,
+          "eda_sec": 0.503,
+          "source": "model",
+          "usage_source": "provider"
+        },
+        {
+          "round": 2,
+          "strategy": "restore_pipeline_delays",
+          "equiv": "PASS",
+          "suites": [
+            "preset_file",
+            "smart_auto"
+          ],
+          "formal_status": "SKIPPED_WIDE_SEQ",
+          "off_area": 485.716,
+          "off_ltp": 68,
+          "asic_area": 2400.916,
+          "asic_ltp": 18,
+          "score": 0.0,
+          "meets_constraints": true,
+          "accepted": false,
+          "reason": "Valid candidate (Score=0.00 vs Best=0.00)",
+          "prompt_tokens": 2429,
+          "completion_tokens": 699,
+          "llm_sec": 8.518,
+          "eda_sec": 2.888,
+          "source": "model",
+          "usage_source": "provider"
+        },
+        {
+          "round": 3,
+          "strategy": "share carry-save adders across duplicated pipeline registers",
+          "equiv": "PASS",
+          "suites": [
+            "preset_file",
+            "smart_auto"
+          ],
+          "formal_status": "SKIPPED_WIDE_SEQ",
+          "off_area": 485.716,
+          "off_ltp": 68,
+          "asic_area": 2400.916,
+          "asic_ltp": 18,
+          "score": 0.0,
+          "meets_constraints": true,
+          "accepted": false,
+          "reason": "Valid candidate (Score=0.00 vs Best=0.00)",
+          "prompt_tokens": 2021,
+          "completion_tokens": 638,
+          "llm_sec": 3.604,
+          "eda_sec": 2.932,
+          "source": "model",
+          "usage_source": "provider"
+        }
+      ],
+      "optimized_sha256": "46d9489de2181a12c39e9d46f2c2a2e2b76343ada7785915e65767143d5fd700"
+    }
+  ]
+}

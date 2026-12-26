@@ -1,0 +1,498 @@
+{
+  "date": "2026-11-18",
+  "network_model_calls": 0,
+  "unit_tests": 30,
+  "historical_totals": {
+    "tokens": 252674,
+    "runtime_sec": 1630.828
+  },
+  "first_prompt_comparison": [
+    {
+      "case": "case1_barrel",
+      "old_chars": 4771,
+      "new_chars": 3006,
+      "old_estimated_tokens": 1255,
+      "new_estimated_tokens": 791,
+      "char_reduction_pct": 37.0,
+      "conservative_input_allowance": 3401
+    },
+    {
+      "case": "case2_fp_round",
+      "old_chars": 4634,
+      "new_chars": 2312,
+      "old_estimated_tokens": 1219,
+      "new_estimated_tokens": 608,
+      "char_reduction_pct": 50.1,
+      "conservative_input_allowance": 2707
+    },
+    {
+      "case": "case3_fixed_sub",
+      "old_chars": 4025,
+      "new_chars": 2074,
+      "old_estimated_tokens": 1059,
+      "new_estimated_tokens": 545,
+      "char_reduction_pct": 48.5,
+      "conservative_input_allowance": 2469
+    },
+    {
+      "case": "case4_div16",
+      "old_chars": 6777,
+      "new_chars": 4712,
+      "old_estimated_tokens": 1783,
+      "new_estimated_tokens": 1240,
+      "char_reduction_pct": 30.5,
+      "conservative_input_allowance": 5107
+    },
+    {
+      "case": "case5_accu",
+      "old_chars": 4434,
+      "new_chars": 2369,
+      "old_estimated_tokens": 1166,
+      "new_estimated_tokens": 623,
+      "char_reduction_pct": 46.6,
+      "conservative_input_allowance": 2764
+    },
+    {
+      "case": "case6_lifo",
+      "old_chars": 4487,
+      "new_chars": 2114,
+      "old_estimated_tokens": 1180,
+      "new_estimated_tokens": 556,
+      "char_reduction_pct": 52.9,
+      "conservative_input_allowance": 2509
+    },
+    {
+      "case": "case7_adder64",
+      "old_chars": 6578,
+      "new_chars": 4367,
+      "old_estimated_tokens": 1731,
+      "new_estimated_tokens": 1149,
+      "char_reduction_pct": 33.6,
+      "conservative_input_allowance": 4762
+    },
+    {
+      "case": "case8_radix2_div",
+      "old_chars": 5159,
+      "new_chars": 3063,
+      "old_estimated_tokens": 1357,
+      "new_estimated_tokens": 806,
+      "char_reduction_pct": 40.6,
+      "conservative_input_allowance": 3458
+    }
+  ],
+  "local_results": [
+    {
+      "case": "case1_barrel",
+      "strategy": "local_yosys_opt_share",
+      "round": {
+        "round": 1,
+        "strategy": "local_yosys_opt_share",
+        "equiv": "PASS",
+        "suites": [
+          "preset_file",
+          "smart_auto",
+          "yosys_formal_proven"
+        ],
+        "formal_status": "PROVEN",
+        "off_area": 44.688,
+        "off_ltp": 3,
+        "asic_area": 39.368,
+        "asic_ltp": 4,
+        "score": 0.0,
+        "meets_constraints": true,
+        "accepted": false,
+        "reason": "Valid candidate (Score=0.00 vs Best=0.00)",
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "llm_sec": 0.0,
+        "eda_sec": 1.949
+      },
+      "runtime_sec": 3.134
+    },
+    {
+      "case": "case2_fp_round",
+      "strategy": "skip_parameterized_or_preprocessed_source",
+      "round": null,
+      "runtime_sec": 1.096
+    },
+    {
+      "case": "case3_fixed_sub",
+      "strategy": "skip_parameterized_or_preprocessed_source",
+      "round": null,
+      "runtime_sec": 1.149
+    },
+    {
+      "case": "case4_div16",
+      "strategy": "local_yosys_opt_share",
+      "round": {
+        "round": 1,
+        "strategy": "local_yosys_opt_share",
+        "equiv": "PASS",
+        "suites": [
+          "preset_file",
+          "smart_auto"
+        ],
+        "formal_status": "TIMEOUT_SKIPPED",
+        "off_area": 800.66,
+        "off_ltp": 61,
+        "asic_area": 800.66,
+        "asic_ltp": 61,
+        "score": -50.0,
+        "meets_constraints": false,
+        "accepted": false,
+        "reason": "Official Area increased (800.660 > baseline 794.010)",
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "llm_sec": 0.0,
+        "eda_sec": 4.291
+      },
+      "runtime_sec": 5.623
+    },
+    {
+      "case": "case5_accu",
+      "strategy": "local_yosys_opt_share",
+      "round": {
+        "round": 1,
+        "strategy": "local_yosys_opt_share",
+        "equiv": "PASS",
+        "suites": [
+          "preset_file",
+          "smart_auto"
+        ],
+        "formal_status": "INCONCLUSIVE",
+        "off_area": 73.682,
+        "off_ltp": 47,
+        "asic_area": 142.842,
+        "asic_ltp": 10,
+        "score": 3.926,
+        "meets_constraints": true,
+        "accepted": true,
+        "reason": "PASS & IMPROVED (Area -3.5%, LTP -7.8%, Score=3.93)",
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "llm_sec": 0.0,
+        "eda_sec": 2.286
+      },
+      "runtime_sec": 3.798
+    },
+    {
+      "case": "case6_lifo",
+      "strategy": "skip_explicit_unknown_behavior",
+      "round": null,
+      "runtime_sec": 1.303
+    },
+    {
+      "case": "case7_adder64",
+      "strategy": "skip_parameterized_or_preprocessed_source",
+      "round": null,
+      "runtime_sec": 1.823
+    },
+    {
+      "case": "case8_radix2_div",
+      "strategy": "local_preopt_expanded_source",
+      "round": null,
+      "runtime_sec": 2.564
+    }
+  ],
+  "replay_results": [
+    {
+      "case": "case1_barrel",
+      "rounds": [
+        {
+          "round": 1,
+          "strategy": "round_1_opt",
+          "equiv": "PASS",
+          "suites": [
+            "preset_file",
+            "smart_auto",
+            "yosys_formal_proven"
+          ],
+          "formal_status": "PROVEN",
+          "off_area": 40.964,
+          "off_ltp": 3,
+          "asic_area": 39.368,
+          "asic_ltp": 4,
+          "score": 3.6458,
+          "meets_constraints": true,
+          "accepted": true,
+          "reason": "PASS & IMPROVED (Area -8.3%, LTP -0.0%, Score=3.65)",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "llm_sec": 0,
+          "eda_sec": 2.193,
+          "source": "model",
+          "usage_source": "offline_replay"
+        }
+      ],
+      "runtime_sec": 3.376
+    },
+    {
+      "case": "case2_fp_round",
+      "rounds": [
+        {
+          "round": 1,
+          "strategy": "round_1_opt",
+          "equiv": "PASS",
+          "suites": [
+            "preset_file",
+            "smart_auto",
+            "yosys_formal_proven"
+          ],
+          "formal_status": "PROVEN",
+          "off_area": 87.514,
+          "off_ltp": 11,
+          "asic_area": 87.514,
+          "asic_ltp": 11,
+          "score": 0.3776,
+          "meets_constraints": true,
+          "accepted": true,
+          "reason": "PASS & IMPROVED (Area -0.6%, LTP -0.0%, Score=0.38)",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "llm_sec": 0,
+          "eda_sec": 2.006,
+          "source": "model",
+          "usage_source": "offline_replay"
+        }
+      ],
+      "runtime_sec": 3.216
+    },
+    {
+      "case": "case3_fixed_sub",
+      "rounds": [
+        {
+          "round": 1,
+          "strategy": "round_1_opt",
+          "equiv": "PASS",
+          "suites": [
+            "preset_file",
+            "smart_auto",
+            "yosys_formal_proven"
+          ],
+          "formal_status": "PROVEN",
+          "off_area": 382.508,
+          "off_ltp": 28,
+          "asic_area": 382.508,
+          "asic_ltp": 28,
+          "score": 11.0858,
+          "meets_constraints": true,
+          "accepted": true,
+          "reason": "PASS & IMPROVED (Area -10.2%, LTP -12.5%, Score=11.09)",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "llm_sec": 0,
+          "eda_sec": 2.219,
+          "source": "model",
+          "usage_source": "offline_replay"
+        }
+      ],
+      "runtime_sec": 3.518
+    },
+    {
+      "case": "case4_div16",
+      "rounds": [
+        {
+          "round": 1,
+          "strategy": "round_1_opt",
+          "equiv": "PASS",
+          "suites": [
+            "preset_file",
+            "smart_auto"
+          ],
+          "formal_status": "TIMEOUT_SKIPPED",
+          "off_area": 785.498,
+          "off_ltp": 61,
+          "asic_area": 785.498,
+          "asic_ltp": 61,
+          "score": 0.67,
+          "meets_constraints": true,
+          "accepted": true,
+          "reason": "PASS & IMPROVED (Area -1.1%, LTP -0.0%, Score=0.67)",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "llm_sec": 0,
+          "eda_sec": 4.125,
+          "source": "model",
+          "usage_source": "offline_replay"
+        }
+      ],
+      "runtime_sec": 5.489
+    },
+    {
+      "case": "case5_accu",
+      "rounds": [
+        {
+          "round": 1,
+          "strategy": "round_1_opt",
+          "equiv": "PASS",
+          "suites": [
+            "preset_file",
+            "smart_auto"
+          ],
+          "formal_status": "INCONCLUSIVE",
+          "off_area": 74.48,
+          "off_ltp": 51,
+          "asic_area": 143.64,
+          "asic_ltp": 10,
+          "score": 1.307,
+          "meets_constraints": true,
+          "accepted": true,
+          "reason": "PASS & IMPROVED (Area -2.4%, LTP -0.0%, Score=1.31)",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "llm_sec": 0,
+          "eda_sec": 2.355,
+          "source": "model",
+          "usage_source": "offline_replay"
+        }
+      ],
+      "runtime_sec": 3.92
+    },
+    {
+      "case": "case6_lifo",
+      "rounds": [
+        {
+          "round": 1,
+          "strategy": "round_1_opt",
+          "equiv": "PASS",
+          "suites": [
+            "preset_file",
+            "smart_auto"
+          ],
+          "formal_status": "INCONCLUSIVE",
+          "off_area": 63.574,
+          "off_ltp": 16,
+          "asic_area": 172.102,
+          "asic_ltp": 7,
+          "score": 23.0297,
+          "meets_constraints": true,
+          "accepted": true,
+          "reason": "PASS & IMPROVED (Area -43.2%, LTP -0.0%, Score=23.03)",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "llm_sec": 0,
+          "eda_sec": 2.832,
+          "source": "model",
+          "usage_source": "offline_replay"
+        }
+      ],
+      "runtime_sec": 4.216
+    },
+    {
+      "case": "case7_adder64",
+      "rounds": [
+        {
+          "round": 1,
+          "strategy": "round_1_opt",
+          "equiv": "PASS",
+          "suites": [
+            "preset_file",
+            "smart_auto"
+          ],
+          "formal_status": "SKIPPED_WIDE_SEQ",
+          "off_area": 388.36,
+          "off_ltp": 23,
+          "asic_area": 2330.16,
+          "asic_ltp": 18,
+          "score": 26.6931,
+          "meets_constraints": true,
+          "accepted": true,
+          "reason": "PASS & IMPROVED (Area -20.0%, LTP -66.2%, Score=26.69)",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "llm_sec": 0,
+          "eda_sec": 2.741,
+          "source": "model",
+          "usage_source": "offline_replay"
+        }
+      ],
+      "runtime_sec": 4.704
+    },
+    {
+      "case": "case8_radix2_div",
+      "rounds": [
+        {
+          "round": 1,
+          "strategy": "round_1_opt",
+          "equiv": "PASS",
+          "suites": [
+            "preset_file",
+            "smart_auto"
+          ],
+          "formal_status": "INCONCLUSIVE",
+          "off_area": 226.898,
+          "off_ltp": 75,
+          "asic_area": 371.602,
+          "asic_ltp": 12,
+          "score": 6.8211,
+          "meets_constraints": true,
+          "accepted": true,
+          "reason": "PASS & IMPROVED (Area -4.9%, LTP -6.2%, Score=6.82)",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "llm_sec": 0,
+          "eda_sec": 3.529,
+          "source": "model",
+          "usage_source": "offline_replay"
+        }
+      ],
+      "runtime_sec": 6.173
+    }
+  ],
+  "local_graph_result": {
+    "baseline_official_area": 76.342,
+    "optimized_official_area": 73.682,
+    "baseline_official_ltp": 51,
+    "optimized_official_ltp": 47,
+    "baseline_asic_area": 145.502,
+    "optimized_asic_area": 142.842,
+    "baseline_asic_ltp": 10,
+    "optimized_asic_ltp": 10,
+    "total_runtime_sec": 3.956,
+    "total_tokens": 0
+  },
+  "json_edit_result": {
+    "round": 1,
+    "strategy": "candidate",
+    "equiv": "PASS",
+    "suites": [
+      "smart_auto",
+      "yosys_formal_proven"
+    ],
+    "formal_status": "PROVEN",
+    "off_area": 1.064,
+    "off_ltp": 1,
+    "asic_area": 1.064,
+    "asic_ltp": 1,
+    "score": 0.0,
+    "meets_constraints": true,
+    "accepted": false,
+    "reason": "Valid candidate (Score=0.00 vs Best=0.00)",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "llm_sec": 0.0,
+    "eda_sec": 1.495
+  },
+  "delivery_checks": {
+    "syntax_files": 16,
+    "unit_tests": 30,
+    "dependency_check": "pip check: no broken requirements",
+    "windows_python_runtime": "official CompiledStateGraph 1.2.22",
+    "git_bash_runtime": "run_demo.sh --check-runtime passed",
+    "bash_syntax": "passed",
+    "original_out_files_unchanged": 31,
+    "baseline_and_testbench_rtl_unchanged": 66,
+    "linux_native_or_wsl_tested": false,
+    "fresh_dependency_install_tested": false,
+    "extracted_archive_unit_tests": 30,
+    "extracted_archive_runtime": "official CompiledStateGraph 1.2.22; existing interpreter reused",
+    "archive_crc": "passed",
+    "archive_matches_workspace": true,
+    "configured_secret_absent": true,
+    "private_runtime_files_absent": true,
+    "unix_shell_mode": "100755",
+    "unix_creator_flag": 3,
+    "shell_newlines": "LF"
+  },
+  "measurement_scope": "Initial offline stage; subsequent authorized online trial is in 在线对照测量.json"
+}

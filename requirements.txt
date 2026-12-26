@@ -1,0 +1,3 @@
+# Official LangGraph is required for the optimization agent (Python >= 3.10 on Linux/macOS/Windows).
+# Cross-platform compatible range; exact validated snapshot is archived in requirements.lock.txt.
+langgraph>=0.2.0
